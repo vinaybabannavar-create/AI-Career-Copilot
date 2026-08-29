@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth_container">
+
+    <div class="auth_card">
+
+        <h2>Create Account</h2>
+
+        <p class="sub-text">
+            Start your journey with us!
+        </p>
+
+        <form method="POST">
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your Email"
+                required
+            >
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Create a Password"
+                required
+            >
+
+            <p class="sub-text">
+                Use at least 8 characters
+            </p>
+
+            <button class="submit" type="submit">
+                Sign Up
+            </button>
+
+        </form>
+
+        <p class="switch-auth">
+            Already have an account?
+            <a href="{{ url_for('login') }}">
+                Log in
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

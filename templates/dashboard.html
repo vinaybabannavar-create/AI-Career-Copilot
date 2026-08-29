@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Welcome, {{ user }}</h2>
+
+<div class="card">
+
+    <h3>Resume Analyser</h3>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <textarea
+            name="resume_text"
+            placeholder="Paste your resume text here..."
+        ></textarea>
+
+        <p class="sub-text">
+            Or upload your resume file (PDF, DOCX)
+        </p>
+
+        <input
+            type="file"
+            name="resume"
+            accept=".pdf,.docx"
+        >
+
+        <input
+            name="role"
+            placeholder="Enter the role you are applying for..."
+            required
+        >
+
+        <button class="submit" type="submit">
+            Analyze Resume
+        </button>
+
+    </form>
+
+</div>
+
+
+{% if result %}
+
+<div class="red">
+
+    {% if result.error %}
+
+        <p style="color:red;">
+            Error: {{ result.error }}
+        </p>
+
+    {% endif %}
+
+
+    <h2>Skills</h2>
+
+    <ul>
+        {% for skill in result.skills %}
+            <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+
+    <h2>Missing Skills</h2>
+
+    <ul>
+        {% for skill in result.missing_skills %}
+            <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+
+    <h2>Roadmap</h2>
+
+    <ul>
+        {% for skill in result.roadmap %}
+            <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+
+    <h2>Interview Questions</h2>
+
+    <ul>
+        {% for question in result.interview_questions %}
+            <li>{{ question }}</li>
+        {% endfor %}
+    </ul>
+
+</div>
+
+{% endif %}
+
+{% endblock %}
