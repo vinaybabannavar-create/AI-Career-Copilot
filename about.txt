@@ -1,0 +1,27 @@
+---------------------------
+AI Resume analyser:
+
+pip install flask, sqlalchemy, pymsql, openai, pyPDF2, pyhton-docx
+
+resume - pythond developer..backend
+
+python, flask, database tidb, openai
+
+User login/signup
+dashboard
+
+resume pdf/docx
+uplaod - Data_analyst.pdf
+
+Role : I want to became a backend engineer
+
+Tool : Resume analyse +  Role
+Skills:
+New Skills
+Interview
+Project
+
+steps need to follow for all the flask Project
+
+1. steps - setup
+2. database connection
